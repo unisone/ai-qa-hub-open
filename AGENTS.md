@@ -36,5 +36,5 @@ authorization before posting, publishing, or adding external service calls.
 
 ## Project Learnings
 
-- Always review the GitHub README at desktop and mobile widths, verify images keep their aspect ratio, and use real run evidence.
+- Lead the README with a real workflow result and the runnable quickstart directly below. Check both and the image proportions on GitHub at desktop and mobile widths.
 - Always run browser checks in the example checkout with the pinned headless browser.

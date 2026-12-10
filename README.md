@@ -1,27 +1,14 @@
 # AI QA Hub
 
-**One release recommendation from browser tests and agent evaluations.**
+Turn JUnit XML and agent-evaluation JSON into a release recommendation.
 
-For engineers reviewing a change that ships an app and an AI workflow together.
-AI QA Hub reads JUnit XML and agent-evaluation JSON, then returns a decision,
-track counts, and SHA-256 digests of the inputs. The developer preview runs
-locally on Python 3.11+.
+<img src="docs/assets/ai-qa-hub-pr-summary.png" width="560" alt="Hold, exit 1. Two Playwright checks passed. Promptfoo passed one check and failed the billing-route assertion.">
 
-[Try the CLI](#quickstart) · [Connect a pull request](examples/ci/README.md) · [Read the docs](docs/README.md)
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/ai-qa-hub-pr.png">
-  <img src="docs/assets/ai-qa-hub-pr.gif" width="840" alt="AI QA Hub PR evidence changes from proceed to hold when the billing-route assertion fails. Both Playwright tests still pass.">
-</picture>
-
-Both Playwright tests pass in the support routing example. When Promptfoo
-fails `billing-route`, QA Hub returns `hold` and names the assertion in the
-PR workflow summary.
-[Static view](docs/assets/ai-qa-hub-pr.png) · [Replay the demo](docs/demo.md)
+[Local billing-regression run](examples/ci/README.md#run-it-locally) · [Hosted passing run](https://github.com/unisone/ai-qa-hub-open/actions/runs/48636181947) · [Watch the animation](docs/demo.md#pull-request-evidence)
 
 ## Quickstart
 
-Try the bundled reports with the Python standard library.
+Try the developer preview with Python 3.11+. [Copy the CI example](examples/ci/README.md#copy-it-to-a-github-repository) · [Read the docs](docs/README.md)
 
 ```sh
 git clone https://github.com/unisone/ai-qa-hub-open.git
