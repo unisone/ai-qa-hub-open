@@ -2,7 +2,14 @@
 
 ## Pull request evidence
 
-The README animation renders the `proceed` and `hold` records from the
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/ai-qa-hub-pr.png">
+  <img src="assets/ai-qa-hub-pr.gif" width="840" alt="AI QA Hub PR evidence changes from proceed to hold when the billing-route assertion fails. Both Playwright tests still pass.">
+</picture>
+
+[Static view](assets/ai-qa-hub-pr.png)
+
+The animation renders the `proceed` and `hold` records from the
 [CI example](../examples/ci/README.md#run-it-locally). Both Playwright checks
 pass in the two runs. The billing regression fails `billing-route` in
 Promptfoo, which changes the recommendation to `hold`.
@@ -15,6 +22,19 @@ and static PNG.
 ```sh
 (cd examples/ci && PLAYWRIGHT_BROWSERS_PATH=0 ./node_modules/.bin/playwright install firefox)
 node docs/render-pr-demo.mjs examples/ci/.evidence/proceed examples/ci/.evidence/hold
+```
+
+## README decision card
+
+The [README card](assets/ai-qa-hub-pr-summary.png) renders the actual local
+`hold` summary from the synthetic billing-regression run. The same runner
+publishes its passing summary in [GitHub Actions](https://github.com/unisone/ai-qa-hub-open/actions/runs/48636181947).
+
+After running the local example and installing Firefox as above, regenerate
+the card from its `summary.md` with the [renderer](render-pr-summary.mjs).
+
+```sh
+node docs/render-pr-summary.mjs examples/ci/.evidence/hold/summary.md
 ```
 
 ## Terminal walkthrough
