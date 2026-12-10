@@ -9,10 +9,11 @@ Promptfoo, which changes the recommendation to `hold`.
 
 After following the example, run this command from the repository root with
 Node and FFmpeg. The [renderer](render-pr-demo.mjs) reads the normalized
-records and uses the example's bundled Chromium. It writes the single-play
-GIF and the static PNG.
+records. Firefox captures the frames and FFmpeg writes the single-play GIF
+and static PNG.
 
 ```sh
+(cd examples/ci && PLAYWRIGHT_BROWSERS_PATH=0 ./node_modules/.bin/playwright install firefox)
 node docs/render-pr-demo.mjs examples/ci/.evidence/proceed examples/ci/.evidence/hold
 ```
 

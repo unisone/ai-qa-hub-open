@@ -10,7 +10,7 @@ if (!passing || !failing) throw new Error("Supply the proceed and hold evidence 
 const assets = fileURLToPath(new URL("assets/", import.meta.url));
 const require = createRequire(new URL("../examples/ci/package.json", import.meta.url));
 process.env.PLAYWRIGHT_BROWSERS_PATH = "0";
-const { chromium } = require("playwright");
+const { firefox } = require("playwright");
 
 async function readSummary(directory, result) {
   const record = JSON.parse(await readFile(join(directory, "readiness.json"), "utf8"));
@@ -18,6 +18,7 @@ async function readSummary(directory, result) {
   const counts = ["conventional", "ai-agent"].map((track) => record.tracks[track].counts);
   const failed = agent.cases.filter((test) => test.status === "failed").map((test) => test.id);
   if (record.recommendation !== result || record.subject !== "support-routing" ||
+      agent.subject !== record.subject ||
       counts.some(({ passed, failed }) => !Number.isInteger(passed) || !Number.isInteger(failed)) ||
       failed.join() !== (result === "hold" ? "billing-route" : "")) {
     throw new Error("Use the reports from the documented synthetic controls");
@@ -72,7 +73,7 @@ const work = await mkdtemp(join(tmpdir(), "qa-hub-pr-demo-"));
 const still = join(assets, "ai-qa-hub-pr.png");
 const gif = join(assets, "ai-qa-hub-pr.gif");
 try {
-  const browser = await chromium.launch();
+  const browser = await firefox.launch();
   try {
     const page = await browser.newPage({ viewport: { width: 840, height: 380 } });
     for (const [record, path] of [
@@ -80,7 +81,7 @@ try {
       [await readSummary(failing, "hold"), still],
     ]) {
       await page.setContent(markup(record));
-      await page.screenshot({ path });
+      await page.screenshot({ path, timeout: 15000 });
     }
   } finally {
     await browser.close();

@@ -36,5 +36,5 @@ authorization before posting, publishing, or adding external service calls.
 
 ## Project Learnings
 
-- Always review the rendered README as a first-time visitor and show the workflow payoff with real run evidence.
+- Always review the GitHub README at desktop and mobile widths, verify images keep their aspect ratio, and use real run evidence.
 - Always run browser checks in the example checkout with the pinned headless browser.
