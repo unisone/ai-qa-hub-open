@@ -6,13 +6,14 @@ const [summaryPath] = process.argv.slice(2);
 if (!summaryPath) throw new Error("Supply summary.md from the local billing-regression run");
 
 const summary = await readFile(summaryPath, "utf8");
+const title = summary.match(/^## (AI QA Hub · PR evidence)$/m);
 const decision = summary.match(/^\*\*(hold)\*\* · exit `(1)` · subject `support-routing`$/m);
 const playwright = summary.match(/^\| conventional \| passed \| (\d+) \| 0 \| 0 \|$/m);
 const promptfoo = summary.match(/^\| ai-agent \| failed \| (\d+) \| (1) \| 0 \|$/m);
 const failure = summary.match(
   /^- Promptfoo reported \d+ checks \(runner exit 100\)\. Failed check\(s\) `(billing-route)`\.$/m,
 );
-if (!decision || !playwright || !promptfoo || !failure) {
+if (!title || !decision || !playwright || !promptfoo || !failure) {
   throw new Error("Expected the synthetic support-routing hold summary");
 }
 
@@ -24,7 +25,7 @@ const output = fileURLToPath(new URL("assets/ai-qa-hub-pr-summary.png", import.m
 const browser = await firefox.launch();
 try {
   const page = await browser.newPage({
-    viewport: { width: 560, height: 320 },
+    viewport: { width: 560, height: 370 },
     deviceScaleFactor: 2,
   });
   await page.setContent(`<!doctype html>
@@ -33,47 +34,146 @@ try {
     <title>AI QA Hub PR evidence</title>
     <style>
       :root {
-        color: #282c27;
-        --muted: #59564e;
-        --failure: #883729;
-        --rule: #d5cdbf;
-        font: 26px/1.18 "Helvetica Neue", Arial, sans-serif;
+        --canvas: #14211e;
+        --signal: #1d2e29;
+        --outline: #405b52;
+        --ink: #f5f3e9;
+        --muted: #bfcec5;
+        --pass: #a5ddc3;
+        --fail: #ffb09a;
+        font: 26px/1.16 "Helvetica Neue", Arial, sans-serif;
+        color: var(--ink);
       }
+      *, *::after { box-sizing: border-box; }
       body { margin: 0; }
       main {
-        box-sizing: border-box;
         width: 560px;
-        padding: 17px 26px 16px;
-        border: 1px solid #cfc6b8;
-        background: #f8f4eb;
+        padding: 18px 20px 20px;
+        border: 1px solid var(--outline);
+        background: var(--canvas);
       }
-      header, section, footer {
+      header {
         display: flex;
         align-items: baseline;
         justify-content: space-between;
+        margin: 0 0 15px;
+        padding: 0 2px;
+        font-weight: 650;
       }
-      header { font-weight: 650; }
-      .source, .exit, footer { color: var(--muted); }
-      .source { font-size: 23px; font-weight: 500; }
-      section { margin: 7px 0 10px; }
-      h1 { margin: 0; color: var(--failure); font-size: 57px; line-height: .97; letter-spacing: -2px; }
-      .exit, code { font: 24px/1.18 ui-monospace, monospace; }
-      table { width: 100%; border-collapse: collapse; }
-      tr { border-top: 1px solid var(--rule); }
-      th, td { padding: 8px 0; }
-      th { text-align: left; font-weight: 620; }
-      td { text-align: right; font-variant-numeric: tabular-nums; }
-      .failed, code { color: var(--failure); font-weight: 700; }
-      footer { border-top: 1px solid var(--rule); padding-top: 10px; font-size: 24px; }
+      .source { color: var(--muted); font-size: 23px; font-weight: 500; }
+      .map {
+        --browser-height: 84px;
+        --agent-height: 153px;
+        display: grid;
+        grid-template: "browser routes decision" var(--browser-height)
+                       "agent   routes decision" var(--agent-height) / 248px 76px 1fr;
+        row-gap: 12px;
+      }
+      .signal {
+        padding: 10px 13px;
+        border: 1px solid var(--outline);
+        border-radius: 6px;
+        background: var(--signal);
+      }
+      .browser { grid-area: browser; }
+      .agent { grid-area: agent; }
+      h2, p { margin: 0; }
+      h2 { margin-bottom: 4px; font-size: 27px; font-weight: 660; }
+      .counts { font-size: 24px; font-variant-numeric: tabular-nums; }
+      .passed { color: var(--pass); }
+      .failed, .assertion code { color: var(--fail); font-weight: 700; }
+      .assertion {
+        margin-top: 8px;
+        padding-top: 7px;
+        border-top: 1px solid var(--outline);
+        color: var(--muted);
+        font-size: 21px;
+      }
+      .assertion code { display: block; margin-top: 2px; font: 700 24px/1.12 ui-monospace, monospace; }
+      .routes { grid-area: routes; position: relative; }
+      .wire { position: absolute; left: 0; right: 50%; }
+      .wire.browser-wire {
+        top: calc(var(--browser-height) / 2);
+        bottom: calc(50% - 1px);
+        border-top: 3px solid var(--pass);
+        border-right: 3px solid var(--pass);
+        border-top-right-radius: 14px;
+      }
+      .wire.agent-wire {
+        top: calc(50% - 2px);
+        bottom: calc(var(--agent-height) / 2);
+        border-bottom: 3px solid var(--fail);
+        border-right: 3px solid var(--fail);
+        border-bottom-right-radius: 14px;
+      }
+      .routes::after {
+        content: "";
+        position: absolute;
+        top: calc(50% - 1px);
+        left: calc(50% - 2px);
+        right: 2px;
+        border-top: 3px solid var(--fail);
+      }
+      .junction, .arrow { position: absolute; z-index: 1; }
+      .junction {
+        top: 50%;
+        left: calc(50% - 1px);
+        width: 12px;
+        height: 12px;
+        transform: translate(-50%, -50%);
+        border: 2px solid var(--canvas);
+        border-radius: 50%;
+        background: var(--fail);
+      }
+      .arrow {
+        top: calc(50% - 5px);
+        right: 3px;
+        width: 11px;
+        height: 11px;
+        transform: rotate(45deg);
+        border-top: 3px solid var(--fail);
+        border-right: 3px solid var(--fail);
+      }
+      .decision {
+        grid-area: decision;
+        align-self: center;
+        padding: 18px 17px;
+        margin-left: 5px;
+        border-radius: 6px;
+        background: #f3ead8;
+        color: #80362a;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 62px;
+        line-height: .95;
+        letter-spacing: -3px;
+      }
+      .exit { font: 24px/1.16 ui-monospace, monospace; color: #634d43; }
     </style>
     <main>
-      <header><span>PR evidence</span><span class="source">Synthetic run</span></header>
-      <section><h1>${decision[1]}</h1><span class="exit">exit ${decision[2]}</span></section>
-      <table aria-label="Check results">
-        <tr><th scope="row">Playwright</th><td>${playwright[1]} passed</td></tr>
-        <tr><th scope="row">Promptfoo</th><td>${promptfoo[1]} passed · <span class="failed">${promptfoo[2]} failed</span></td></tr>
-      </table>
-      <footer><span>Failed assertion</span><code>${failure[1]}</code></footer>
+      <header><span>${title[1]}</span><span class="source">Synthetic run</span></header>
+      <section class="map" aria-label="Run results and decision">
+        <div class="signal browser">
+          <h2>Playwright</h2>
+          <p class="counts passed">${playwright[1]} passed</p>
+        </div>
+        <div class="signal agent">
+          <h2>Promptfoo</h2>
+          <p class="counts"><span class="passed">${promptfoo[1]} passed</span> · <span class="failed">${promptfoo[2]} failed</span></p>
+          <p class="assertion">Failed assertion <code>${failure[1]}</code></p>
+        </div>
+        <div class="routes" aria-hidden="true">
+          <span class="wire browser-wire"></span>
+          <span class="wire agent-wire"></span>
+          <span class="junction"></span>
+          <span class="arrow"></span>
+        </div>
+        <div class="decision">
+          <h1>${decision[1]}</h1>
+          <p class="exit">exit ${decision[2]}</p>
+        </div>
+      </section>
     </main>
   `);
   await page.locator("main").screenshot({ path: output, timeout: 15000 });

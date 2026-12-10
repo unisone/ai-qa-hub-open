@@ -36,5 +36,5 @@ authorization before posting, publishing, or adding external service calls.
 
 ## Project Learnings
 
-- Lead the README with a real workflow result and the runnable quickstart directly below. Check both and the image proportions on GitHub at desktop and mobile widths.
+- Show how real runner results lead to a decision in the opening graphic, then put the runnable quickstart directly below. Check both and the image proportions at desktop and mobile widths on GitHub.
 - Always run browser checks in the example checkout with the pinned headless browser.
