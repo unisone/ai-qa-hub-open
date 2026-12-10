@@ -1,7 +1,7 @@
 # Support routing test plan
 
 Open the local Support routing page with an empty form. Select the topic and
-press **Find support**. Read the resulting status.
+submit with Enter on **Find support**. Read the resulting status.
 
 | Check ID | Topic | Expected status |
 | --- | --- | --- |

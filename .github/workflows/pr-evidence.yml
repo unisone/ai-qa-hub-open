@@ -39,6 +39,12 @@ jobs:
         run: python -m unittest discover -s examples/ci -p 'test_reports.py' -v
       - name: Produce reports and assess readiness
         run: python examples/ci/run.py --subject "$(git rev-parse HEAD)" --output examples/ci/.evidence/ci
+      - name: Link to the checked tests
+        if: always() && hashFiles('examples/ci/.evidence/ci/summary.md') != ''
+        run: |
+          source_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$(git rev-parse HEAD)/examples/ci"
+          printf '\n[Browser tests](%s/tests/routing.spec.ts) · [Eval assertions](%s/eval/promptfooconfig.yaml)\n' \
+            "$source_url" "$source_url" >> examples/ci/.evidence/ci/summary.md
       - name: Upload reviewed evidence
         id: evidence
         if: always() && hashFiles('examples/ci/.evidence/ci/readiness.json') != ''
@@ -61,6 +67,3 @@ jobs:
           if [[ -n "$EVIDENCE_URL" ]]; then
             printf '\n[Download evidence](%s)\n' "$EVIDENCE_URL" >> "$GITHUB_STEP_SUMMARY"
           fi
-          source_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$(git rev-parse HEAD)/examples/ci"
-          printf '\n[Browser tests](%s/tests/routing.spec.ts) · [Eval assertions](%s/eval/promptfooconfig.yaml)\n' \
-            "$source_url" "$source_url" >> "$GITHUB_STEP_SUMMARY"

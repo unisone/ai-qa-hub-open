@@ -48,8 +48,8 @@ def playwright_cases(path, runner_exit):
         case_id = case.get("name")
         require(case_id in BROWSER_IDS and case_id not in states)
         markers = [child.tag for child in case if child.tag not in {"system-out", "system-err"}]
-        require(markers in ([], ["failure"], ["skipped"]))
-        states[case_id] = {"failure": "failed", "skipped": "skipped"}.get(
+        require(markers in ([], ["failure"], ["error"], ["skipped"]))
+        states[case_id] = {"failure": "failed", "error": "failed", "skipped": "skipped"}.get(
             markers[0] if markers else None, "passed"
         )
     require(states.keys() == set(BROWSER_IDS))

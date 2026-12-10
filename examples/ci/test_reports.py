@@ -48,3 +48,16 @@ class ReportChecks(unittest.TestCase):
             "shipping-form": "passed", "billing-form": "skipped"
         })
         self.assertEqual(usable_cases(playwright_cases, self.path, 1), {})
+
+    def test_playwright_test_errors_count_as_failed(self):
+        for marker in ("failure", "error"):
+            with self.subTest(marker=marker):
+                self.path.write_text(
+                    '<testsuites><testsuite><testcase name="shipping-form" />'
+                    f'<testcase name="billing-form"><{marker} /></testcase></testsuite></testsuites>',
+                    encoding="utf-8",
+                )
+                self.assertEqual(usable_cases(playwright_cases, self.path, 1), {
+                    "shipping-form": "passed", "billing-form": "failed"
+                })
+                self.assertEqual(usable_cases(playwright_cases, self.path, 0), {})

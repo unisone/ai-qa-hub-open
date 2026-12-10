@@ -11,12 +11,12 @@ locally on Python 3.11+.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/ai-qa-hub-pr.png">
-  <img src="docs/assets/ai-qa-hub-pr.gif" width="840" height="380" alt="AI QA Hub PR evidence changes from proceed to hold when the billing-route assertion fails. Both Playwright tests still pass.">
+  <img src="docs/assets/ai-qa-hub-pr.gif" width="840" alt="AI QA Hub PR evidence changes from proceed to hold when the billing-route assertion fails. Both Playwright tests still pass.">
 </picture>
 
-In the support routing example, two Playwright tests pass. Promptfoo catches
-a billing regression and QA Hub returns `hold` with the failed check identified
-in the PR workflow summary.
+Both Playwright tests pass in the support routing example. When Promptfoo
+fails `billing-route`, QA Hub returns `hold` and names the assertion in the
+PR workflow summary.
 [Static view](docs/assets/ai-qa-hub-pr.png) · [Replay the demo](docs/demo.md)
 
 ## Quickstart

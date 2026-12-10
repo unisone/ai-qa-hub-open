@@ -59,7 +59,7 @@ Commit the copied files and open a pull request. The
 [workflow](../../.github/workflows/pr-evidence.yml) installs the pinned CLI,
 checks out the PR head, and runs the synthetic gate. Open the **PR evidence**
 check in **Actions**. The summary links to the exact checks and to the evidence
-download. GitHub requires sign-in to download an artifact.
+download. Sign in to GitHub to view the job summary and download its artifact.
 
 For your own app, replace the Playwright tests and evaluator, update the
 expected case IDs in [run.py](run.py), and send the resulting reports as
