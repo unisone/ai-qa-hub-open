@@ -1,0 +1,5 @@
+include AGENTS.md CLAUDE.md CONTRIBUTING.md SECURITY.md
+include docs/evidence.md docs/demo.md docs/demo.tsx
+include docs/assets/ai-qa-hub-demo.gif docs/assets/ai-qa-hub-demo.png
+include examples/tests.xml examples/agent-eval.json examples/agent-eval-passing.json
+include tests/test_workflow.py

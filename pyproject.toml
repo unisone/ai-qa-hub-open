@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77,<85"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-qa-hub"
+version = "0.1.0.dev0"
+description = "Local release-readiness advice from JUnit and agent-evaluation reports."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+qa-hub = "ai_qa_hub.cli:main"
+
+[tool.setuptools]
+packages = ["ai_qa_hub"]

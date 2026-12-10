@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="demo-app" tests="3" failures="0" errors="0" skipped="0">
+  <testcase classname="demo.Health" name="starts_cleanly"/>
+  <testcase classname="demo.Search" name="finds_fixture"/>
+  <testcase classname="demo.Tickets" name="returns_reference"/>
+</testsuite>

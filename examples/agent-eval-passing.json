@@ -1,0 +1,9 @@
+{
+  "schema": "ai-qa-hub.agent-eval.v1",
+  "subject": "demo-v1",
+  "cases": [
+    {"id": "retrieve-help-article", "status": "passed"},
+    {"id": "cite-help-article", "status": "passed"},
+    {"id": "escalate-billing-question", "status": "passed"}
+  ]
+}
