@@ -1,0 +1,31 @@
+name: Bug report
+description: Report a reproducible problem with the CLI or CI example.
+body:
+  - type: markdown
+    attributes:
+      value: Report vulnerabilities through the repository Security tab. Use synthetic reports in public issues.
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Command and reproduction
+      description: Include the smallest useful synthetic input or point to a checked-in example.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed result
+      description: Include the recommendation, exit code, or fixed diagnostic code if relevant.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: AI QA Hub version or Git commit
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Python version and OS
+      description: Include Node and runner versions for CI example problems.

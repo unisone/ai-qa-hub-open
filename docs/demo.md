@@ -1,4 +1,24 @@
-# Replay the README demo
+# Replay the demos
+
+## Pull request evidence
+
+The README animation renders the `proceed` and `hold` records from the
+[CI example](../examples/ci/README.md#run-it-locally). Both Playwright checks
+pass in the two runs. The billing regression fails `billing-route` in
+Promptfoo, which changes the recommendation to `hold`.
+
+After following the example, run this command from the repository root with
+Node and FFmpeg. The [renderer](render-pr-demo.mjs) reads the normalized
+records and uses the example's bundled Chromium. It writes the single-play
+GIF and the static PNG.
+
+```sh
+node docs/render-pr-demo.mjs examples/ci/.evidence/proceed examples/ci/.evidence/hold
+```
+
+## Terminal walkthrough
+
+[Terminal GIF](assets/ai-qa-hub-demo.gif) · [Static view](assets/ai-qa-hub-demo.png)
 
 The [Remotion source](demo.tsx) renders an annotated run of the CLI. Its track
 states, counts, and recommendation come from the same synthetic assessment

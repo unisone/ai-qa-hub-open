@@ -1,0 +1,66 @@
+name: PR evidence
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  readiness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12.13'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: examples/ci/.node-version
+          package-manager-cache: false
+      - name: Install the preview CLI
+        run: >-
+          python -m pip install --no-deps
+          'https://codeload.github.com/unisone/ai-qa-hub-open/tar.gz/a8b5c73d464a6891e95d7049bc8ba77e053ec1c0'
+      - name: Install the example tools
+        working-directory: examples/ci
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: '0'
+        run: |
+          npm ci --ignore-scripts
+          ./node_modules/.bin/playwright install --with-deps --only-shell chromium
+      - name: Check report normalization
+        run: python -m unittest discover -s examples/ci -p 'test_reports.py' -v
+      - name: Produce reports and assess readiness
+        run: python examples/ci/run.py --subject "$(git rev-parse HEAD)" --output examples/ci/.evidence/ci
+      - name: Upload reviewed evidence
+        id: evidence
+        if: always() && hashFiles('examples/ci/.evidence/ci/readiness.json') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: qa-hub-evidence
+          path: |
+            examples/ci/.evidence/ci/readiness.json
+            examples/ci/.evidence/ci/agent-eval.json
+            examples/ci/.evidence/ci/summary.md
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+      - name: Publish the Actions summary
+        if: always() && hashFiles('examples/ci/.evidence/ci/summary.md') != ''
+        env:
+          EVIDENCE_URL: ${{ steps.evidence.outputs.artifact-url }}
+        run: |
+          cat examples/ci/.evidence/ci/summary.md >> "$GITHUB_STEP_SUMMARY"
+          if [[ -n "$EVIDENCE_URL" ]]; then
+            printf '\n[Download evidence](%s)\n' "$EVIDENCE_URL" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          source_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$(git rev-parse HEAD)/examples/ci"
+          printf '\n[Browser tests](%s/tests/routing.spec.ts) · [Eval assertions](%s/eval/promptfooconfig.yaml)\n' \
+            "$source_url" "$source_url" >> "$GITHUB_STEP_SUMMARY"

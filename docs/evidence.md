@@ -55,3 +55,17 @@ is `missing`. A supplied but unreadable, oversized, or malformed file is
 `invalid` with an `issue` code such as `unreadable_file`,
 `junit_total_mismatch`, or `agent_subject_mismatch`. An excluded track is
 `not_applicable`. Invalid command-line arguments exit `2`.
+
+## Recommendation and exit
+
+| Recommendation | Condition | Exit |
+| --- | --- | ---: |
+| `proceed` | Every required track is passing | 0 |
+| `hold` | Every required track is resolved and one or more failed | 1 |
+| `insufficient_evidence` | A required track is missing, invalid, or incomplete | 3 |
+
+The default `hybrid` profile requires both tracks. Select `conventional-only`
+or `agent-only` if your release requires just one. An unresolved required
+track takes precedence over a known failure, and both observations stay in
+the record. Use the [CI example](../examples/ci/README.md) to see how producer
+failures propagate through a pull request.

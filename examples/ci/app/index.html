@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support routing</title>
+  <main>
+    <h1>Support routing</h1>
+    <form>
+      <label for="topic">Topic</label>
+      <select id="topic">
+        <option value="">Choose a topic</option>
+        <option value="shipping">Shipping</option>
+        <option value="billing">Billing</option>
+        <option value="other">Something else</option>
+      </select>
+      <button>Find support</button>
+    </form>
+    <p role="status"></p>
+  </main>
+  <script type="module">
+    import { route } from "./route.mjs";
+
+    const form = document.querySelector("form");
+    const topic = document.querySelector("#topic");
+    const message = document.querySelector('[role="status"]');
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      message.textContent = route(topic.value);
+    });
+  </script>
+</html>
