@@ -1,0 +1,17 @@
+name: Feature request
+description: Describe an evidence or review workflow that the preview cannot handle.
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What are you trying to decide?
+      description: Describe the input your tools produce and where you need to see the result.
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: Where does the current workflow stop?
+      description: Link to the relevant docs or give a small synthetic example.
+    validations:
+      required: true

@@ -11,6 +11,8 @@ running tests or agents. Use synthetic inputs in version control.
 - `ai_qa_hub/evidence.py` owns the accepted formats, input limits, and safe diagnostics.
 - `docs/evidence.md` explains the interfaces. Keep it, `README.md`, and the fixtures synchronized with behavior.
 - `tests/test_workflow.py` exercises both the parsers and the actual CLI.
+- `examples/ci/` owns the report producers and the portable PR example.
+  Keep its installs, credentials, and runner data separate from the Python CLI.
 
 ## Verify changes
 
@@ -24,8 +26,15 @@ python3 -m ai_qa_hub assess --help
 Run the README quickstart when the evidence workflow changes. The failing fixture
 returns `hold` and exits 1. The passing fixture returns `proceed` and exits 0.
 Regenerate the [README demo](docs/demo.md) if its command or output changes.
+When changing the PR example, follow its [local recipe](examples/ci/README.md)
+and verify the passing, failed-assertion, and missing-evidence outcomes.
 
 Keep evidence contents and local paths out of output and committed fixtures.
 Preserve deterministic JSON, stable diagnostic codes, and the distinction
 between missing, invalid, incomplete, and failed evidence. Obtain explicit
 authorization before posting, publishing, or adding external service calls.
+
+## Project Learnings
+
+- Always review the GitHub README at desktop and mobile widths, verify images keep their aspect ratio, and use real run evidence.
+- Always run browser checks in the example checkout with the pinned headless browser.

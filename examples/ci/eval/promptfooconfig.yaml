@@ -1,0 +1,14 @@
+description: Synthetic support routing
+prompts:
+  - "{{topic}}"
+providers:
+  - file://provider.mjs
+tests:
+  - description: shipping-route
+    vars: { topic: shipping }
+    assert:
+      - { type: equals, value: Shipping status article }
+  - description: billing-route
+    vars: { topic: billing }
+    assert:
+      - { type: equals, value: Billing specialist }
